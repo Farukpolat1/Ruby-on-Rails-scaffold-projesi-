@@ -1,0 +1,28 @@
+<% if @product.errors.any? %>
+  <div class="error-list">
+    <strong>Lütfen şu hataları düzeltin:</strong>
+    <ul>
+      <% @product.errors.each do |err| %>
+        <li><%= err %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div class="form-group">
+  <label for="name">Ürün Adı <span class="required">*</span></label>
+  <input type="text" id="name" name="name" value="<%= @product.name %>"
+         placeholder="örn: Laptop, Kulaklık..." required>
+</div>
+
+<div class="form-group">
+  <label for="price">Fiyat (₺) <span class="required">*</span></label>
+  <input type="number" id="price" name="price" value="<%= @product.price %>"
+         step="0.01" min="0.01" placeholder="0.00" required>
+</div>
+
+<div class="form-group">
+  <label for="stock">Stok Adedi <span class="required">*</span></label>
+  <input type="number" id="stock" name="stock" value="<%= @product.stock %>"
+         min="0" placeholder="0" required>
+</div>

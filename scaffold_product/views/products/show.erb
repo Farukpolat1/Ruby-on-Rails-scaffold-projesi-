@@ -1,0 +1,37 @@
+<div class="page-header">
+  <h1><%= @product.name %></h1>
+  <div class="header-actions">
+    <a href="/products/<%= @product.id %>/edit" class="btn btn-warning">Düzenle</a>
+    <a href="/products" class="btn">← Listeye Dön</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="detail-row">
+    <span class="label">Ürün Adı</span>
+    <span class="value"><%= @product.name %></span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Fiyat</span>
+    <span class="value price"><%= @product.price_formatted %></span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Stok</span>
+    <span class="value">
+      <span class="badge <%= @product.stock > 0 ? 'badge-green' : 'badge-red' %>">
+        <%= @product.stock %> adet
+      </span>
+    </span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Eklenme Tarihi</span>
+    <span class="value"><%= @product.created_at %></span>
+  </div>
+</div>
+
+<div style="margin-top: 1.5rem;">
+  <form method="POST" action="/products/<%= @product.id %>/delete"
+        onsubmit="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
+    <button type="submit" class="btn btn-danger">🗑️ Ürünü Sil</button>
+  </form>
+</div>

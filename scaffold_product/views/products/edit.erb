@@ -1,0 +1,14 @@
+<div class="page-header">
+  <h1>"<%= @product.name %>" Düzenle</h1>
+  <a href="/products/<%= @product.id %>" class="btn">← Geri</a>
+</div>
+
+<div class="card">
+  <form method="POST" action="/products/<%= @product.id %>">
+    <%= erb :'products/_form' %>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">✏️ Güncelle</button>
+      <a href="/products/<%= @product.id %>" class="btn">İptal</a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,14 @@
+<div class="page-header">
+  <h1>Yeni Ürün</h1>
+  <a href="/products" class="btn">← Listeye Dön</a>
+</div>
+
+<div class="card">
+  <form method="POST" action="/products">
+    <%= erb :'products/_form' %>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+      <a href="/products" class="btn">İptal</a>
+    </div>
+  </form>
+</div>

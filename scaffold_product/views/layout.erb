@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürün Yönetimi</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="brand">🛍️ Ürün Yönetimi</a>
+    <a href="/products/new" class="btn btn-primary">+ Yeni Ürün</a>
+  </nav>
+
+  <main>
+    <% if @notice %>
+      <div class="notice"><%= @notice %></div>
+    <% end %>
+    <% if @error %>
+      <div class="error"><%= @error %></div>
+    <% end %>
+
+    <%= yield %>
+  </main>
+</body>
+</html>

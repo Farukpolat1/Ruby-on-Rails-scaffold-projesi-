@@ -1,0 +1,45 @@
+<div class="page-header">
+  <h1>Ürünler</h1>
+  <span class="count"><%= @products.length %> ürün</span>
+</div>
+
+<% if @products.empty? %>
+  <div class="empty-state">
+    <p>Henüz ürün yok.</p>
+    <a href="/products/new" class="btn btn-primary">İlk ürünü ekle</a>
+  </div>
+<% else %>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>İsim</th>
+        <th>Fiyat</th>
+        <th>Stok</th>
+        <th>İşlemler</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td><%= product.id %></td>
+          <td><strong><%= product.name %></strong></td>
+          <td><%= product.price_formatted %></td>
+          <td>
+            <span class="badge <%= product.stock > 0 ? 'badge-green' : 'badge-red' %>">
+              <%= product.stock %> adet
+            </span>
+          </td>
+          <td class="actions">
+            <a href="/products/<%= product.id %>" class="btn btn-sm">Göster</a>
+            <a href="/products/<%= product.id %>/edit" class="btn btn-sm btn-warning">Düzenle</a>
+            <form method="POST" action="/products/<%= product.id %>/delete" style="display:inline"
+                  onsubmit="return confirm('Silmek istediğinize emin misiniz?')">
+              <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+            </form>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
